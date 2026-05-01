@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "santri", "customer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "product": {
+      "title": "Product",
+      "description": "Marketplace items (recycled or maggot products)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string", "enum": ["recycle", "maggot"] },
+        "stock": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "category"]
+    },
+    "order": {
+      "title": "Order",
+      "description": "Marketplace orders",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "total", "status"]
+    },
+    "class": {
+      "title": "Class",
+      "description": "Educational classes/courses",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "instructor": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "price"]
+    },
+    "enrollment": {
+      "title": "Enrollment",
+      "description": "Enrollment records for paid classes",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "classId": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "expired"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "classId"]
+    },
+    "waste_log": {
+      "title": "Waste Log",
+      "description": "Log of waste collected by santri",
+      "type": "object",
+      "properties": {
+        "santriId": { "type": "string" },
+        "location": { "type": "string" },
+        "weight": { "type": "number" },
+        "type": { "type": "string", "enum": ["organic", "non-organic"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["santriId", "weight", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "user", "description": "User profiles" },
+    "/products/{productId}": { "schema": "product", "description": "Marketplace products" },
+    "/orders/{orderId}": { "schema": "order", "description": "Marketplace orders" },
+    "/classes/{classId}": { "schema": "class", "description": "Classes" },
+    "/enrollments/{enrollmentId}": { "schema": "enrollment", "description": "Class enrollments" },
+    "/waste_logs/{logId}": { "schema": "waste_log", "description": "Waste collection logs" }
+  }
+}
